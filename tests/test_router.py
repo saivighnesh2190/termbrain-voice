@@ -1,11 +1,19 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from termbrain_voice.router import route
 
 
 def test_telugu_codemix_wifi():
     assert route("నా WiFi పని చేయడం లేదు")[0] == "network"
+
+
+@pytest.mark.parametrize("hyphen", ["-", "\u2010", "\u2011"])
+def test_wifi_hyphen_variants(hyphen):
+    assert route(f"Wi{hyphen}Fi పని చేయడం లేదు") == ["network"]
+    assert route(f"Wi{hyphen}Fix") == ["general"]
 
 
 def test_telugu_script_only():
