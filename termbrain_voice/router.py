@@ -51,6 +51,7 @@ TOPICS: Dict[str, List[str]] = {
 
 def _norm(text: str) -> str:
     text = text.lower().replace("\u200c", "").replace("\u200d", "")  # strip ZWNJ/ZWJ
+    text = text.replace("\u2010", "-").replace("\u2011", "-")  # hyphen and non-breaking hyphen
     return re.sub(r"\s+", " ", text)
 
 
